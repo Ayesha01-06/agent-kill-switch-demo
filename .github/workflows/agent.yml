@@ -1,0 +1,31 @@
+name: Agent pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:        # "Run workflow" button
+
+jobs:
+  kill-switch-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+
+  run-agent:
+    needs: kill-switch-tests
+    runs-on: ubuntu-latest
+    env:
+      # Kill switch lives in Settings > Secrets and variables > Actions > Variables
+      AGENT_MODE: ${{ vars.AGENT_MODE }}
+      DELAY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Show mode
+        run: echo "AGENT_MODE='${AGENT_MODE}' (empty = flags.json, broken = off)"
+      - run: python agent.py
