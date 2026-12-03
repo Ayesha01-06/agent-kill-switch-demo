@@ -1,0 +1,12 @@
+[
+  {"id": 1,  "customer": "Salma",   "amount": 25,  "reason": "item arrived broken",       "human_decision": "refund"},
+  {"id": 2,  "customer": "Youssef", "amount": 900, "reason": "changed my mind",           "human_decision": "deny"},
+  {"id": 3,  "customer": "Lina",    "amount": 40,  "reason": "wrong size",                "human_decision": "refund"},
+  {"id": 4,  "customer": "Omar",    "amount": 15,  "reason": "never arrived",             "human_decision": "refund"},
+  {"id": 5,  "customer": "Rania",   "amount": 300, "reason": "item arrived broken",       "human_decision": "refund"},
+  {"id": 6,  "customer": "Karim",   "amount": 60,  "reason": "changed my mind",           "human_decision": "deny"},
+  {"id": 7,  "customer": "Nour",    "amount": 35,  "reason": "never arrived",             "human_decision": "refund"},
+  {"id": 8,  "customer": "Adam",    "amount": 1200,"reason": "never arrived",             "human_decision": "refund"},
+  {"id": 9,  "customer": "Meryem",  "amount": 20,  "reason": "did not like the colour",   "human_decision": "deny"},
+  {"id": 10, "customer": "Hamza",   "amount": 50,  "reason": "item arrived broken",       "human_decision": "refund"}
+]
